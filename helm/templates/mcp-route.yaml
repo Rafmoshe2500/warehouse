@@ -1,0 +1,20 @@
+{{- if and .Values.mcp.enabled .Values.mcp.route.enabled -}}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ .Release.Name }}-mcp
+  labels:
+    app: {{ .Release.Name }}-mcp
+  annotations:
+    haproxy.router.openshift.io/timeout: 300s
+spec:
+  host: {{ .Values.mcp.route.host }}
+  to:
+    kind: Service
+    name: {{ .Release.Name }}-mcp
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+{{- end }}

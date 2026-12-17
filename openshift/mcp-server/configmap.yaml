@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: warehouse-mcp-config
+  labels:
+    app: warehouse-mcp
+    app.kubernetes.io/name: warehouse-mcp
+    app.kubernetes.io/component: mcp-server
+data:
+  # Internal OpenShift Service URL of the Warehouse FastAPI backend
+  WAREHOUSE_API_URL: "http://warehouse-backend:8000"
+  MCP_SERVER_NAME: "warehouse-mcp"
+  MCP_TRANSPORT: "streamable-http"
+  MCP_HOST: "0.0.0.0"
+  MCP_PORT: "8080"
+  MCP_STATELESS_HTTP: "true"
+  HTTP_TIMEOUT: "30"
+  HTTP_VERIFY_SSL: "true"
+  LOG_LEVEL: "INFO"
